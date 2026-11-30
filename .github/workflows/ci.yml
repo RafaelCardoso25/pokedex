@@ -50,11 +50,15 @@ jobs:
           SEED_RESET: 'true'
         run: |
           nohup java -jar target/pokedex-api-0.0.1-SNAPSHOT.jar > api.log 2>&1 &
-          for i in $(seq 1 60); do
-            curl -sf http://localhost:8080/api/types > /dev/null && break
+          # Espera a carga inicial terminar (o Tomcat sobe antes do DatabaseSeeder concluir)
+          for i in $(seq 1 90); do
+            grep -q "Coleção trainers populada" api.log && break
             sleep 1
           done
+          grep "Coleção types populada com 18" api.log
           grep "Coleção pokemons populada com 151" api.log
+          grep "Coleção trainers populada com 12" api.log
+          curl -sf http://localhost:8080/api/types > /dev/null
 
       - name: API - verificação rápida com curl
         run: |
