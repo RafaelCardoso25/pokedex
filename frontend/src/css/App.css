@@ -23,6 +23,32 @@
   box-shadow: var(--shadow);
 }
 
+.controls-top {
+  display: flex;
+  gap: 12px;
+}
+
+.controls-top .search-bar {
+  flex: 1;
+}
+
+.new-pokemon-btn {
+  flex-shrink: 0;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(220, 10, 45, 0.3);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.new-pokemon-btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
 .result-count {
   margin: 20px 4px 12px;
   color: var(--muted);
@@ -52,5 +78,13 @@
 
   .controls {
     padding: 14px;
+  }
+
+  .controls-top {
+    flex-direction: column;
+  }
+
+  .new-pokemon-btn {
+    padding: 12px 22px;
   }
 }

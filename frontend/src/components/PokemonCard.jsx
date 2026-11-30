@@ -4,7 +4,7 @@ import { STATS, formatId, getTypeColor } from '../utils/pokemon.js'
 import '../css/PokemonCard.css'
 
 function PokemonCard({ pokemon, onSelect }) {
-  const mainColor = getTypeColor(pokemon.types[0]?.name)
+  const mainColor = getTypeColor(pokemon.types[0])
 
   return (
     <button
@@ -18,14 +18,14 @@ function PokemonCard({ pokemon, onSelect }) {
       <h3 className="pokemon-card-name">{pokemon.name}</h3>
       <div className="pokemon-card-types">
         {pokemon.types.map((type) => (
-          <TypeBadge key={type.id} name={type.name} />
+          <TypeBadge key={type} name={type} />
         ))}
       </div>
       <dl className="pokemon-card-stats">
         {STATS.map((stat) => (
           <div key={stat.key} className="pokemon-card-stat">
             <dt>{stat.label}</dt>
-            <dd>{pokemon.stats[stat.key]}</dd>
+            <dd>{pokemon[stat.key]}</dd>
           </div>
         ))}
       </dl>

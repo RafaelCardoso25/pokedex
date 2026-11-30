@@ -1,0 +1,151 @@
+.form-modal {
+  max-width: 580px;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 64px 22px 24px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--card-color) 0%, color-mix(in srgb, var(--card-color) 55%, #000) 100%);
+}
+
+.form-header h2 {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.form-header p {
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.form-preview {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+}
+
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 24px 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-field > span {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.form-field-id {
+  width: 96px;
+}
+
+.form-field-grow {
+  flex: 1;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(220, 10, 45, 0.12);
+}
+
+.form-field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form-fieldset legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 900;
+  color: var(--card-color);
+}
+
+.form-fieldset legend small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.form-fieldset .type-filter-btn {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.form-fieldset .type-filter-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-error {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .form-header {
+    padding: 18px 60px 18px 18px;
+  }
+
+  .form-preview {
+    width: 64px;
+    height: 64px;
+  }
+
+  .form-body {
+    padding: 18px;
+  }
+
+  .form-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

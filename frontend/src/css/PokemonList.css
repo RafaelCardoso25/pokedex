@@ -41,6 +41,17 @@
   background: var(--red-dark);
 }
 
+.empty-state-icon.is-loading {
+  opacity: 0.8;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes wobble {
   0%,
   100% {
