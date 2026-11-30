@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  full-stack:
+    name: Backend + Frontend + MongoDB
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      MONGODB_URI: mongodb://localhost:27017/pokedex
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # ---------- Backend ----------
+      - name: Backend - testes (unitários + integração com MongoDB)
+        working-directory: backend
+        run: ./mvnw -B verify
+
+      - name: Backend - iniciar API (carga a partir do Script_Pokedex.sql)
+        working-directory: backend
+        env:
+          SEED_RESET: 'true'
+        run: |
+          nohup java -jar target/pokedex-api-0.0.1-SNAPSHOT.jar > api.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/api/types > /dev/null && break
+            sleep 1
+          done
+          grep "Coleção pokemons populada com 151" api.log
+
+      - name: API - verificação rápida com curl
+        run: |
+          set -e
+          test "$(curl -sf http://localhost:8080/api/pokemons | jq length)" = 151
+          curl -sf http://localhost:8080/api/pokemons/25 | jq -e '.name == "Pikachu" and .types == ["Electric"]'
+          curl -sf "http://localhost:8080/api/pokemons?type=Fire" | jq -e 'length > 0 and all(.types | index("Fire"))'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/pokemons/999)" = 404
+          curl -sf -X OPTIONS http://localhost:8080/api/pokemons \
+            -H "Origin: http://localhost:5173" -H "Access-Control-Request-Method: POST" -D - -o /dev/null \
+            | grep -i "access-control-allow-origin: http://localhost:5173"
+
+      # ---------- Frontend ----------
+      - name: Frontend - instalar dependências
+        working-directory: frontend
+        run: npm ci
+
+      - name: Frontend - lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Frontend - build
+        working-directory: frontend
+        run: npm run build
+
+      - name: Frontend - teste ponta a ponta com a API real
+        working-directory: frontend
+        run: npm run test:e2e
+
+      - name: Log da API
+        if: always()
+        run: cat backend/api.log || true

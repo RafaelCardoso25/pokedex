@@ -29,6 +29,7 @@ pokedex/
 │   ├── src/
 │   │   ├── services/api.js   # Chamadas à API REST (fetch)
 │   │   ├── components/       # Componentes (inclui PokemonForm para cadastro/edição)
+│   │   ├── e2e/              # Teste ponta a ponta com a API real
 │   │   └── ...
 │   ├── .env.example
 │   └── package.json
@@ -44,6 +45,7 @@ pokedex/
 │   ├── src/main/resources/application.properties
 │   ├── .env.example
 │   └── pom.xml
+├── .github/workflows/ci.yml  # CI: MongoDB + testes do backend + teste ponta a ponta
 ├── Script_Pokedex.sql        # Fonte dos dados
 └── README.md
 ```
@@ -172,14 +174,15 @@ npm run dev
 
 Abra <http://localhost:5173>. Por padrão o frontend chama `http://localhost:8080/api`. Para mudar, crie `frontend/.env` a partir do `frontend/.env.example` e ajuste `VITE_API_URL`.
 
-### Testes do backend
+## 🧪 Testes
 
-```bash
-cd backend
-./mvnw test
-```
+| Teste | O que cobre | Como rodar |
+| --- | --- | --- |
+| `PokedexSeedDataTest` | Conversão do `Script_Pokedex.sql` para documentos (151 Pokémon, 18 tipos, 12 treinadores, relações, `Farfetch'd`). Não precisa de banco. | `cd backend && ./mvnw test` |
+| `PokedexApiIntegrationTest` | Todos os endpoints com MongoDB real: listagem, busca por ID/nome/tipo, cadastro, edição, exclusão, erros 400/404/409 e CORS. Usa o banco `pokedex_test`. | Roda junto com `./mvnw test` quando a variável `MONGODB_URI` está definida |
+| `frontend/src/e2e` | A interface React usando a API real: pesquisa, filtro, detalhes, treinadores, cadastro, edição e exclusão pela tela. | Com o backend rodando: `cd frontend && npm run test:e2e` |
 
-Os testes conferem a conversão do `Script_Pokedex.sql` para os documentos (151 Pokémon, 18 tipos, 12 treinadores, relações e nomes como `Farfetch'd`) e não precisam de banco.
+O **GitHub Actions** (`.github/workflows/ci.yml`) roda tudo a cada push: sobe um MongoDB, executa os testes do backend, inicia a API (carregando o `Script_Pokedex.sql`), testa os endpoints com `curl`, faz lint e build do frontend e roda o teste ponta a ponta.
 
 ## 🌐 API REST
 
