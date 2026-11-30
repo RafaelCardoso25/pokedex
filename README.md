@@ -8,10 +8,9 @@ A Pokédex da [Atividade 03](frontend/README.md) deixou de ler o arquivo `pokede
 Script_Pokedex.sql ──► MongoDB ──► Spring Boot REST API ──► React + Vite
 ```
 
-## 👥 Integrantes
+## 👤 Autor
 
 - Rafael Abi-Saber Cardoso
-- _Nome do(a) colega de dupla_
 
 ## 🛠️ Tecnologias
 
